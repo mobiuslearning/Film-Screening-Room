@@ -1,0 +1,112 @@
+[
+  {
+    "id": "talk-agent",
+    "title": "大内密探零零发",
+    "year": 1996,
+    "genres": ["喜剧", "动作"],
+    "seconds": 249,
+    "description": "周星驰的无厘头里，藏着一碗面",
+    "poster": "/images/commentary/agent.jpg",
+    "url": "https://www.bilibili.com/video/BV11x2EzcENS"
+  },
+  {
+    "id": "talk-brush",
+    "title": "笔中情",
+    "year": 1982,
+    "genres": ["爱情", "喜剧"],
+    "seconds": 231,
+    "description": "一笔好字，牵出几段姻缘",
+    "poster": "/images/commentary/brush.jpg",
+    "url": "https://www.bilibili.com/video/BV1762EzDEz1"
+  },
+  {
+    "id": "talk-tunnel",
+    "title": "地道战",
+    "year": 1966,
+    "genres": ["战争", "剧情"],
+    "seconds": 266,
+    "description": "一条地道，怎样连起整个高家庄？",
+    "poster": "/images/commentary/tunnel.jpg",
+    "url": "https://www.bilibili.com/video/BV1xx2EzcEFY"
+  },
+  {
+    "id": "talk-river",
+    "title": "黄河绝恋",
+    "year": 1999,
+    "genres": ["爱情", "战争"],
+    "seconds": 272,
+    "description": "战火里的相遇，黄河边的告别",
+    "poster": "/images/commentary/river.jpg",
+    "url": "https://www.bilibili.com/video/BV1f62EzDEFi"
+  },
+  {
+    "id": "talk-dongling-1",
+    "title": "东陵大盗",
+    "year": 1986,
+    "genres": ["历史", "冒险"],
+    "seconds": 196,
+    "description": "盗掘清东陵的第一步",
+    "poster": "/images/commentary/dongling-1.jpg",
+    "url": "https://www.bilibili.com/video/BV1cRSLzxEE1"
+  },
+  {
+    "id": "talk-dongling-2",
+    "title": "东陵大盗 2",
+    "year": 1986,
+    "genres": ["历史", "冒险"],
+    "seconds": 203,
+    "description": "宝藏出土，争夺才刚开始",
+    "poster": "/images/commentary/dongling-2.jpg",
+    "url": "https://www.bilibili.com/video/BV1s42Ez8Ead"
+  },
+  {
+    "id": "talk-case",
+    "title": "本案没有结束",
+    "year": 1985,
+    "genres": ["悬疑", "剧情"],
+    "seconds": 263,
+    "description": "一桩杀人案背后，藏着几层真相？",
+    "poster": "/images/commentary/case.jpg",
+    "url": "https://www.bilibili.com/video/BV17k2EzJEpW"
+  },
+  {
+    "id": "talk-fox",
+    "title": "家有狐妻",
+    "year": 2000,
+    "genres": ["奇幻", "喜剧"],
+    "seconds": 218,
+    "description": "捉妖的道士偏偏爱上了狐仙",
+    "poster": "/images/commentary/fox.jpg",
+    "url": "https://www.bilibili.com/video/BV1Kx2EzwEuB"
+  },
+  {
+    "id": "talk-shaolin",
+    "title": "少林寺十八铜人",
+    "year": 1976,
+    "genres": ["动作", "武侠"],
+    "seconds": 387,
+    "description": "闯过铜人阵，才算出了少林寺",
+    "poster": "/images/commentary/shaolin.jpg",
+    "url": "https://www.bilibili.com/video/BV1qk2EzJEGg"
+  },
+  {
+    "id": "talk-scouts",
+    "title": "渡江侦察记",
+    "year": 1954,
+    "genres": ["战争", "剧情"],
+    "seconds": 245,
+    "description": "大军渡江前，侦察兵先过了江",
+    "poster": "/images/commentary/scouts.jpg",
+    "url": "https://www.bilibili.com/video/BV1ok2EzJEDz"
+  },
+  {
+    "id": "talk-storm",
+    "title": "暴风骤雨",
+    "year": 1961,
+    "genres": ["剧情", "历史"],
+    "seconds": 229,
+    "description": "黑土地上的一场风暴",
+    "poster": "/images/commentary/storm.jpg",
+    "url": "https://www.bilibili.com/video/BV1qk2EzJEJa"
+  }
+]

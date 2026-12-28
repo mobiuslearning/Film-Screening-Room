@@ -1,0 +1,146 @@
+---
+import '../styles/site.css'
+import '@fontsource/barlow-condensed/latin-600.css'
+import Icon from '../components/Icon.astro'
+import Card from '../components/Card.astro'
+import Save from '../components/Save.astro'
+import { movies, highlights, categories } from '../lib/catalog'
+const laurel = 'M17 23Q4 19 6 6M6 10Q2 8 3 4Q6 6 6 10M6 7Q6 3 10 1Q10 5 6 7M7 14Q2 13 1 9Q5 10 7 14M10 18Q5 19 2 15Q7 15 10 18M14 22Q10 24 6 20Q10 19 14 22M6 12Q7 8 11 7Q11 10 6 12M8 16Q8 12 12 11Q12 14 8 16M11 19Q10 16 14 15Q14 18 11 19'
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101012" />
+    <meta name="description" content="拾光放映室，按类型挑一部电影，收藏喜欢的片子，打开属于你的私人放映厅。" />
+    <link rel="icon" href="/reel.svg" />
+    <title>拾光放映室</title>
+  </head>
+  <body>
+    <header>
+      <div class="wrap flex items-center">
+        <a class="brand flex items-center" href="#home"><img src="/reel.svg" width="40" height="40" alt=""/>拾光放映室</a>
+        <nav class="flex items-center" aria-label="主导航">
+          <a href="#home" aria-current="page">首页</a>
+          <a href="#library">电影库</a>
+          <a href="#commentary">电影解说</a>
+          <a href="#favorites">我的收藏</a>
+          <a href="#history">观看历史</a>
+        </nav>
+        <div class="tools ml-auto flex items-center">
+          <button id="search-open" aria-label="搜索"><Icon name="search" size={22}/></button>
+          <label class="search flex items-center">
+            <Icon name="search" size={19}/>
+            <input type="search" id="query" placeholder="搜索影片、导演" aria-label="搜索影片、导演" autocomplete="off"/>
+            <kbd>/</kbd>
+          </label>
+          <button id="add" class="flex items-center gap-1.5" aria-label="添加影片"><Icon name="plus" size={19}/><span>添加影片</span></button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="hero" class="relative isolate" aria-label="今日精选" aria-roledescription="轮播图">
+        {highlights.map((m,i) =>
+          <div class="slide" data-active={i===0?'yes':'no'} inert={i!==0} aria-hidden={i!==0}>
+            <div class="backdrop absolute inset-0 overflow-hidden">
+              <img src={m.backdrop || m.poster || '/reel.svg'} alt="" class:list={['size-full object-cover',m.id]} fetchpriority={i===0?'high':'low'} loading={i===0?'eager':'lazy'} />
+            </div>
+            <div class="wrap copy relative">
+              <div class="laurels flex items-center">
+                <svg width="21" height="26" viewBox="0 0 19 26"><path d={laurel} /></svg>
+                今日精选
+                <svg width="21" height="26" viewBox="0 0 19 26"><path d={laurel} transform="translate(19,0) scale(-1,1)" /></svg>
+              </div>
+              <h1 class:list={{long:m.title.length>5}}>{m.title}</h1>
+              <p class="english">{m.english}</p>
+              <div class="facts flex items-center">
+                {m.rating && <strong title="B 站评分"><Icon name="star" size={18}/>{m.rating.toFixed(1)}</strong>}
+                {m.year && <span>{m.year}</span>}
+                {m.minutes && <span>{m.minutes} 分钟</span>}
+                <span>{m.genres.join(' / ')}</span>
+              </div>
+              <p class="intro">{m.description}</p>
+              <div class="actions flex items-center gap-3.5">
+                <button class="action primary" data-play={m.id}><Icon name="play" size={20}/>立即播放</button>
+                <Save id={m.id}/>
+              </div>
+            </div>
+          </div>
+        )}
+        <canvas id="motes" class="absolute inset-0 pointer-events-none"></canvas>
+        {highlights.length>1 && <div class="controls wrap flex justify-end items-center">
+          <div class="count flex items-baseline"><b id="current">01</b><span>/</span>{String(highlights.length).padStart(2,'0')}</div>
+          <div class="steps flex">{highlights.map((m,i)=><button data-index={i} aria-label={'切换至'+m.title} aria-pressed={i===0}></button>)}</div>
+          <button class="arrow" id="prev" aria-label="上一部"><Icon name="left"/></button>
+          <button class="arrow" id="next" aria-label="下一部"><Icon name="right"/></button>
+        </div>}
+      </section>
+      <section class="wrap" id="catalog" aria-labelledby="heading">
+        <div class="filters flex items-center">
+          <h2 id="heading">电影片库</h2>
+          <div class="genres flex items-center" aria-label="影片类型">
+            <button aria-pressed="true">全部</button>
+            {categories.map(g=><button aria-pressed="false">{g}</button>)}
+          </div>
+          <button id="clear-history" hidden>清空历史</button>
+          <label class="sort relative flex items-center">
+            <Icon name="sort" size={19}/><span>推荐排序</span><Icon name="down" size={14}/>
+            <select id="sort" aria-label="排序">
+              <option value="default">推荐排序</option>
+              <option value="rating">评分最高</option>
+              <option value="year">年代最新</option>
+              <option value="minutes">片长最短</option>
+            </select>
+          </label>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6" id="movies">
+          {movies.map(movie=><Card movie={movie}/>)}
+        </div>
+        <div id="empty" hidden class="text-center"><Icon name="film" size={38}/><p></p><button class="action">浏览全部影片</button></div>
+      </section>
+    </main>
+    <footer class="wrap flex items-center justify-between">
+      <span>拾光放映室</span><span>视频由哔哩哔哩提供</span>
+    </footer>
+    <template id="custom-card"><Card movie={{title:'',url:'',id:'',genres:[]}}/></template>
+    <dialog id="theater" aria-labelledby="now">
+      <canvas id="seats" class="absolute inset-0 pointer-events-none"></canvas>
+      <div class="room relative">
+        <div class="room-head flex items-center justify-between">
+          <div class="min-w-0">
+            <h2 id="now" class="truncate"></h2>
+            <p class="truncate"></p>
+          </div>
+          <button data-close class="arrow" aria-label="关闭放映厅" autofocus><Icon name="close" size={23}/></button>
+        </div>
+        <div id="screen"></div>
+        <div class="room-foot flex items-center flex-wrap gap-3">
+          <button id="version" hidden>观看预告</button>
+          <a id="original" class="flex items-center gap-1" target="_blank" rel="noopener noreferrer">在 B 站观看<Icon name="external" size={15}/></a>
+          <button id="remove" class="ml-auto" hidden aria-label="删除影片"><Icon name="trash" size={18}/></button>
+          <Save id=""/>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="editor" class="panel" aria-labelledby="form-title">
+      <form id="add-form">
+        <div class="flex items-center justify-between"><h2 id="form-title">添加影片</h2><button type="button" aria-label="关闭" data-close><Icon name="close"/></button></div>
+        <label>B 站链接<input type="text" name="url" placeholder="粘贴完整视频链接、BV 号或 ep 号" required autofocus/></label>
+        <p>电影和番剧请复制具体分集的 ep 链接。</p>
+        <label>片名<input type="text" name="title" maxlength="60" required placeholder="输入影片名称" /></label>
+        <label>内容类别<select name="kind"><option value="movie">电影</option><option value="commentary">电影解说</option></select></label>
+        <label>影片类型<input type="text" name="genres" required maxlength="60" placeholder="多个类型用空格分隔" list="types"/></label>
+        <datalist id="types">{categories.map(g=><option value={g}/>)}</datalist>
+        <label>海报地址（可选）<input type="url" name="poster" placeholder="https://" pattern="https://.+" /></label>
+        <p>影片仅添加到此浏览器，播放权限以 B 站为准。</p>
+        <button class="action primary w-full" type="submit">添加到片库</button>
+      </form>
+    </dialog>
+    <dialog id="confirm" class="panel"><h2></h2><div class="flex justify-end gap-3"><button class="action" data-close>取消</button><button class="action primary" id="accept">确定</button></div></dialog>
+    <div id="toast" role="status" hidden></div>
+    <script>
+      import '../lib/app'
+    </script>
+  </body>
+</html>

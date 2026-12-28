@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro'
+import Save from './Save.astro'
+import { durationLabel, type Movie } from '../lib/catalog'
+const { movie:m }= Astro.props as { movie:Movie }
+---
+<article class:list={['card', {talk:m.commentary}]} data-id={m.id} hidden={!!m.commentary}>
+  <button class="movie w-full text-left" data-play={m.id} aria-label={'播放'+m.title}>
+    <div class="poster relative overflow-hidden">
+      <div class="fallback absolute inset-0 grid place-content-center justify-items-center"><Icon name="film" size={36}/><span>{m.title}</span></div>
+      {m.poster && <img class="relative size-full object-cover" src={m.poster} alt="" width="480" height="640" loading="lazy" referrerpolicy="no-referrer"/>}
+      {m.commentary && <div class="talk-label">解说</div>}
+      {m.seconds && <div class="runtime">{durationLabel(m)}</div>}
+      {m.rating && <div class="rating" title="B 站评分"><Icon name="star" size={13} />{m.rating.toFixed(1)}</div>}
+      <div class="hover-play absolute inset-0 grid place-items-center"><span><Icon name="play" size={22} /></span></div>
+    </div>
+    <h3 class="truncate">{m.title}{m.commentary && m.year && <small>{m.year}</small>}</h3>
+    <p class="truncate">{m.commentary ? m.description || m.genres.join(' / ') : [m.year,m.genres.slice(0,2).join(' / ')].filter(Boolean).join('  ·  ')}</p>
+  </button>
+  <Save id={m.id} small />
+</article>

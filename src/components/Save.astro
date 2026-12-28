@@ -1,0 +1,7 @@
+---
+import Icon from './Icon.astro'
+const { id, small = false } = Astro.props
+---
+<button type="button" class={small?'save small':'save action'} data-save={id} aria-pressed="false" aria-label="收藏">
+  <Icon name="heart" size={small?18:20} />{!small && <span>收藏</span>}
+</button>
