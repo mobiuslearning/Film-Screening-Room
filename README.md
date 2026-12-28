@@ -4,7 +4,7 @@
 
 ## 开始使用
 
-使用 Node.js 24 LTS 和 npm。
+推荐使用 Node.js 24.11.0 和 npm。已安装 nvm 时，可在项目根目录执行 `nvm install`，自动读取 `.nvmrc`。
 
 ```sh
 npm ci
@@ -34,6 +34,12 @@ npm run dev
 - 填写 `backdrop` 宽屏剧照后会加入首页精选。数字 `priority` 越大越靠前，默认为 0。可选 `description` 简介和 `english` 英文片名。
 - 其他可选字段有 `year`、`minutes`、`rating`（数字），以及 `director`、`access`、`trailer`（字符串）。预告地址与正片使用相同规则。
 - 页面没有后台写入服务。修改共享片库后，重新构建并替换线上静态文件。
+
+## 腾讯云 EdgeOne 部署
+
+在 EdgeOne 中关联本仓库的 `main` 分支，项目根目录选仓库根目录。根目录的 [edgeone.json](edgeone.json) 将构建环境固定到 Node.js 24.11.0，执行 `npm ci` 和 `npm run build`，发布 `dist` 中的静态文件。当前 Astro 版本要求 Node.js 至少为 22.23.4，使用 22.21.1 会在构建前退出。
+
+如需调整构建版本，请同步更新 `.nvmrc` 与 `edgeone.json`。参见 [EdgeOne 构建指南](https://pages.edgeone.ai/document/build-guide) 和 [配置文件说明](https://pages.edgeone.ai/document/edgeone-json)。
 
 ## 构建和验证
 
